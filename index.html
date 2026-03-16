@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>dipesh@ktm:~$ ./portfolio</title>
+  <meta name="description" content="IT Support Specialist based in Kathmandu, Nepal. AWS SAA candidate with hands-on cloud infrastructure experience."/>
+  <link rel="icon" type="image/x-icon" href="favicon.ico"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;0,800;1,400&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── CURSOR FIX — show normal cursor on all interactive elements ── */
+    a, button, input, textarea, select, label, [role="button"] {
+      cursor: pointer !important;
+    }
+    input, textarea {
+      cursor: text !important;
+    }
+
+    /* ── PROJECT LINKS ── */
+    .pc-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .pc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(255,153,0,0.35);
+      color: #FF9900;
+      background: rgba(255,153,0,0.06);
+      transition: all 0.2s ease;
+      cursor: pointer !important;
+    }
+    .pc-link:hover {
+      background: rgba(255,153,0,0.15);
+      border-color: #FF9900;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(255,153,0,0.2);
+    }
+    .pc-link.github {
+      border-color: rgba(0,229,255,0.35);
+      color: #00e5ff;
+      background: rgba(0,229,255,0.06);
+    }
+    .pc-link.github:hover {
+      background: rgba(0,229,255,0.15);
+      border-color: #00e5ff;
+      box-shadow: 0 4px 16px rgba(0,229,255,0.2);
+    }
+
+    /* ── STATUS BADGE HOVER ── */
+    .pc-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      cursor: default !important;
+      transition: all 0.2s ease;
+      letter-spacing: 0.5px;
+    }
+    .pc-status.live {
+      color: #00ff88;
+      background: rgba(0,255,136,0.1);
+      border: 1px solid rgba(0,255,136,0.3);
+    }
+    .pc-status.live:hover {
+      background: rgba(0,255,136,0.18);
+      box-shadow: 0 0 12px rgba(0,255,136,0.2);
+    }
+    .pc-status.warn {
+      color: #FF9900;
+      background: rgba(255,153,0,0.1);
+      border: 1px solid rgba(255,153,0,0.3);
+    }
+    .pc-status.warn:hover { background: rgba(255,153,0,0.18); }
+    .pc-status.off {
+      color: #5a6a8a;
+      background: rgba(90,106,138,0.1);
+      border: 1px solid rgba(90,106,138,0.3);
+    }
+
+    /* ── CERT LINKS ── */
+    .cert-link {
+      text-decoration: none !important;
+      transition: all 0.2s ease;
+      cursor: pointer !important;
+    }
+    .cert-link:hover { opacity: 0.8; transform: translateY(-1px); }
+
+    /* ── SVG ICONS ── */
+    .c-ico {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+    }
+    .c-ico svg { display: block; flex-shrink: 0; }
+
+    /* ── FOOTER COPYRIGHT ── */
+    .footer-copy {
+      text-align: center;
+      padding: 12px 20px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #3d5080;
+      border-top: 1px solid rgba(0,229,255,0.1);
+      margin-top: 12px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .footer-copy a { color: #00e5ff; text-decoration: none; }
+    .footer-copy a:hover { text-decoration: underline; }
+
+    /* ── SCROLL FIX ── */
+    html { overflow-x: hidden; }
+    body { overflow-x: hidden; width: 100%; max-width: 100vw; }
+
+    /* ── MOBILE RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero { flex-direction: column !important; padding: 100px 20px 60px !important; gap: 40px !important; }
+      .hero-left, .hero-right { width: 100% !important; }
+      .hero-name { font-size: clamp(2.2rem, 10vw, 3.5rem) !important; }
+      .hero-right { display: none !important; }
+      .stat-strip { display: none !important; }
+      .about-grid { grid-template-columns: 1fr !important; }
+      .about-panel { display: none !important; }
+      .skills-grid { grid-template-columns: 1fr !important; }
+      .proj-grid { grid-template-columns: 1fr !important; }
+      .contact-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
+      .timeline { padding-left: 0 !important; }
+      .tl-item { flex-direction: column !important; }
+      .tl-left { display: none !important; }
+      .tl-card { margin-left: 0 !important; width: 100% !important; }
+      .tl-head { flex-direction: column !important; gap: 4px !important; }
+      .tl-date { font-size: 11px !important; }
+      .nav-links { display: none !important; }
+      .hamburger { display: flex !important; }
+      .hero-meta { flex-direction: column !important; gap: 6px !important; align-items: flex-start !important; }
+      .meta-sep { display: none !important; }
+      .hero-actions { flex-direction: column !important; gap: 10px !important; }
+      .btn-solid, .btn-outline { text-align: center !important; width: 100% !important; }
+      .footer-top { flex-direction: column !important; gap: 12px !important; align-items: center !important; text-align: center !important; }
+      .ft-links { justify-content: center !important; flex-wrap: wrap !important; gap: 1rem !important; }
+      .footer-bottom { flex-direction: column !important; text-align: center !important; gap: 0.5rem !important; }
+      .pc-links { gap: 8px !important; }
+      .container { padding: 0 16px !important; }
+      .section { padding: 60px 0 !important; }
+      .sec-h2 { font-size: clamp(1.4rem, 6vw, 2rem) !important; }
+      .json-card, .sys-card { display: none !important; }
+      .fun-row { flex-wrap: wrap !important; gap: 8px !important; }
+    }
+    @media (max-width: 480px) {
+      .hero-name { font-size: 2rem !important; }
+      .tl-tags { flex-wrap: wrap !important; }
+      .pc-stack { flex-wrap: wrap !important; }
+      .sk-items { flex-wrap: wrap !important; }
+      .hero-tag { font-size: 11px !important; }
+      .nav { padding: 0.8rem 1rem !important; }
+      .tl-card { padding: 1rem !important; }
+      .form-body { padding: 1rem !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">
+      <span class="logo-bracket">[</span>dp<span class="logo-bracket">]</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#skills">skills</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#contact" class="nav-hire">ping me →</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" class="mob-link">about</a>
+    <a href="#experience" class="mob-link">experience</a>
+    <a href="#skills" class="mob-link">skills</a>
+    <a href="#projects" class="mob-link">projects</a>
+    <a href="#contact" class="mob-link">contact</a>
+  </div>
+
+  <!-- ======== HERO ======== -->
+  <section class="hero" id="hero">
+    <div class="hero-scanlines"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-left">
+      <div class="hero-tag reveal">
+        <span class="tag-dot"></span>
+        Status: Open to Opportunities
+      </div>
+      <h1 class="hero-name reveal">
+        <span class="name-hi">Hi, I'm</span><br/>
+        Dipesh<br/>
+        <span class="name-last">Poudel</span>
+      </h1>
+      <div class="hero-title-row reveal">
+        <span class="ht-badge">IT Support Specialist</span>
+        <span class="ht-sep">/</span>
+        <span class="ht-sub">Cloud &amp; DevOps Learner</span>
+      </div>
+      <p class="hero-desc reveal">
+        500+ production issues resolved. Fortinet VPN wrangler.<br/>
+        PowerShell automator. DNS blamer (always).
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#projects" class="btn-solid">View Projects</a>
+        <a href="#contact" class="btn-outline">Get In Touch ↗</a>
+      </div>
+      <div class="hero-meta reveal">
+        <span class="meta-item">📍 Kathmandu, Nepal</span>
+        <span class="meta-sep">·</span>
+        <span class="meta-item">🎓 BSc Computing — London Met</span>
+        <span class="meta-sep">·</span>
+        <span class="meta-item">☁️ AWS SAA in progress</span>
+      </div>
+    </div>
+    <div class="hero-right reveal">
+      <div class="terminal-card">
+        <div class="tc-titlebar">
+          <span class="tc-btn red"></span>
+          <span class="tc-btn yellow"></span>
+          <span class="tc-btn green"></span>
+          <span class="tc-name">dipesh@ktm ~ bash</span>
+        </div>
+        <div class="tc-body">
+          <div class="tc-prompt">
+            <span class="tc-user">dipesh@ktm</span><span class="tc-sep">:</span><span class="tc-path">~</span><span class="tc-dollar">$</span>
+            <span id="typedText"></span><span class="tc-cursor" id="tcCursor">▌</span>
+          </div>
+          <div class="tc-output" id="tcOutput"></div>
+        </div>
+      </div>
+      <div class="stat-strip">
+        <div class="stat-box">
+          <div class="stat-n">500<span class="stat-plus">+</span></div>
+          <div class="stat-l">Issues Resolved</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <div class="stat-n">2<span class="stat-plus">yr</span></div>
+          <div class="stat-l">IT Experience</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-box">
+          <div class="stat-n">2<span class="stat-plus">+</span></div>
+          <div class="stat-l">Companies</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== ABOUT ======== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="sec-eyebrow reveal">// 01 — ABOUT</div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <h2 class="sec-h2">The guy who actually<br/><span class="hl">reads the error logs.</span></h2>
+          <p class="body-p">I'm Dipesh — an IT Support &amp; infrastructure professional based in Kathmandu with hands-on experience across networking, system administration, and cloud infrastructure. Currently working full-time in IT support while actively pursuing AWS Solutions Architect certification.</p>
+          <p class="body-p">My background spans Fortinet VPN &amp; firewall management, Active Directory, PowerShell automation, and AWS cloud services. I'm building towards <strong>Cloud Engineering</strong> with a long-term goal of running my own managed services business serving global clients.</p>
+          <p class="body-p">When I'm not deep in firewall rules or AWS labs, I'm trekking hills in Nepal, riding bikes, or blaming DNS for problems that are definitely DNS.</p>
+          <div class="fun-row">
+            <div class="fun-chip">🏔️ Trekking &amp; hiking</div>
+            <div class="fun-chip">🏍️ Bike rides</div>
+            <div class="fun-chip">🎬 Film enthusiast</div>
+            <div class="fun-chip">🤙 DPACE brand</div>
+          </div>
+        </div>
+        <div class="about-panel reveal">
+          <div class="json-card">
+            <div class="jc-bar">
+              <span class="jc-dot r"></span><span class="jc-dot y"></span><span class="jc-dot g"></span>
+              <span class="jc-title">whoami.json</span>
+            </div>
+            <div class="jc-body">
+<pre class="jc-pre">{
+  <span class="jk">"name"</span>: <span class="jv">"Dipesh Poudel"</span>,
+  <span class="jk">"phone"</span>: <span class="jv">"+977 9869757948"</span>,
+  <span class="jk">"email"</span>: <span class="jv ja">"iamdpacep@gmail.com"</span>,
+  <span class="jk">"location"</span>: <span class="jv">"Kathmandu, Nepal"</span>,
+  <span class="jk">"degree"</span>: <span class="jv">"BSc Computing (Hons)"</span>,
+  <span class="jk">"college"</span>: <span class="jv">"Islington / London Met"</span>,
+  <span class="jk">"target"</span>: <span class="jv jg">"AWS SAA ☁️"</span>,
+  <span class="jk">"openTo"</span>: <span class="jv jg">"Remote / On-site - Just not on-call at 2am"</span>,
+  <span class="jk">"goal"</span>: <span class="jv">"Build things. Break things. Fix things."</span>
+}</pre>
+            </div>
+          </div>
+          <div class="sys-card">
+            <div class="sys-row"><span class="sys-k">Dipesh.exe</span><span class="sys-v ok">● RUNNING</span></div>
+            <div class="sys-row"><span class="sys-k">caffeine.service</span><span class="sys-v ok">● ACTIVE</span></div>
+            <div class="sys-row"><span class="sys-k">dns_blame.sh</span><span class="sys-v warn">● ALWAYS</span></div>
+            <div class="sys-row"><span class="sys-k">patience.dll</span><span class="sys-v warn">● DEGRADED</span></div>
+            <div class="sys-row"><span class="sys-k">impostor_syndrome</span><span class="sys-v err">● KILLED</span></div>
+            <div class="sys-row"><span class="sys-k">motivation.service</span><span class="sys-v ok">● ACTIVE (MAX)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== EXPERIENCE ======== -->
+  <section class="section alt-bg" id="experience">
+    <div class="container">
+      <div class="sec-eyebrow reveal">// 02 — EXPERIENCE</div>
+      <h2 class="sec-h2 reveal">Where I've Been<br/><span class="hl">&amp; What I Survived</span></h2>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-left">
+            <div class="tl-dot active"></div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <div class="tl-role">IT Support Assistant</div>
+                <div class="tl-company">Kavya School &amp; Associated Units</div>
+              </div>
+              <div class="tl-date">Feb 2026 – Present</div>
+            </div>
+            <ul class="tl-list">
+              <li>On-site technical support ensuring uninterrupted academic &amp; admin operations</li>
+              <li>Troubleshoot hardware, peripherals, HDMI, LAN, and connectivity issues</li>
+              <li>Network checks, speed testing &amp; connectivity validation across classrooms</li>
+              <li>Fortinet VPN configuration and management for secure remote connectivity</li>
+            </ul>
+            <div class="tl-tags">
+              <span>Fortinet VPN</span><span>Networking</span><span>Hardware</span><span>Windows</span>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-left">
+            <div class="tl-dot"></div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <div class="tl-role">IT &amp; Technical Support Associate</div>
+                <div class="tl-company">IMS Software Pvt. Ltd.</div>
+              </div>
+              <div class="tl-date">Aug 2025 – Feb 2026</div>
+            </div>
+            <ul class="tl-list">
+              <li>Resolved <strong>500+ client-reported issues</strong> — application failures, reporting errors, system issues</li>
+              <li>Diagnosed &amp; fixed database, application, and OS-level issues</li>
+              <li>Backend validation &amp; SQL corrections using SSMS</li>
+              <li>Automated backups using <strong>PowerShell, AWS CLI (S3) &amp; Task Scheduler</strong></li>
+              <li>Collaborated with developers to improve overall system stability</li>
+            </ul>
+            <div class="tl-tags">
+              <span>PowerShell</span><span>SQL/SSMS</span><span>AWS S3 CLI</span><span>Task Scheduler</span><span>Windows Server</span>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-left">
+            <div class="tl-dot"></div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <div class="tl-role">IT Support &amp; Web Operations Assistant</div>
+                <div class="tl-company">Orient Consultancy Pvt. Ltd.</div>
+              </div>
+              <div class="tl-date">May 2024 – Aug 2024</div>
+            </div>
+            <ul class="tl-list">
+              <li>Technical support for Windows and Linux systems</li>
+              <li>WordPress content management, plugins &amp; performance optimization</li>
+              <li>Networking troubleshooting &amp; system configuration</li>
+            </ul>
+            <div class="tl-tags">
+              <span>Windows</span><span>Linux</span><span>WordPress</span><span>Networking</span>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-left">
+            <div class="tl-dot"></div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-head">
+              <div>
+                <div class="tl-role">Web Developer Intern</div>
+                <div class="tl-company">Nepal E-commerce &amp; Software Technology (NEST)</div>
+              </div>
+              <div class="tl-date">Nov 2022 – Feb 2023</div>
+            </div>
+            <ul class="tl-list">
+              <li>Developed <strong>5+ responsive WordPress websites</strong></li>
+              <li>Integrated Khalti, eSewa &amp; PayPal payment gateways</li>
+              <li>Improved website performance by <strong>60%+</strong></li>
+            </ul>
+            <div class="tl-tags">
+              <span>WordPress</span><span>HTML/CSS</span><span>Khalti</span><span>eSewa</span><span>PayPal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== SKILLS ======== -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="sec-eyebrow reveal">// 03 — SKILLS</div>
+      <h2 class="sec-h2 reveal">Tech Stack<br/><span class="hl">&amp; Things I Google Confidently</span></h2>
+      <div class="skills-grid">
+        <div class="sk-card reveal">
+          <div class="sk-icon">🖥️</div>
+          <div class="sk-title">Operating Systems</div>
+          <div class="sk-items">
+            <span class="sk-tag hot">Windows Server</span>
+            <span class="sk-tag hot">Linux (Ubuntu)</span>
+            <span class="sk-tag">Windows 10/11</span>
+          </div>
+        </div>
+        <div class="sk-card reveal">
+          <div class="sk-icon">🛠️</div>
+          <div class="sk-title">IT Support</div>
+          <div class="sk-items">
+            <span class="sk-tag hot">Troubleshooting</span>
+            <span class="sk-tag hot">L1 / L2 Support</span>
+            <span class="sk-tag">Remote Support</span>
+            <span class="sk-tag">Help Desk Ops</span>
+          </div>
+        </div>
+        <div class="sk-card reveal">
+          <div class="sk-icon">🗄️</div>
+          <div class="sk-title">Databases</div>
+          <div class="sk-items">
+            <span class="sk-tag hot">MS SQL Server</span>
+            <span class="sk-tag hot">SSMS</span>
+            <span class="sk-tag">Basic SQL</span>
+          </div>
+        </div>
+        <div class="sk-card reveal">
+          <div class="sk-icon">🌐</div>
+          <div class="sk-title">Networking</div>
+          <div class="sk-items">
+            <span class="sk-tag hot">Fortinet VPN</span>
+            <span class="sk-tag hot">VLAN / ACLs</span>
+            <span class="sk-tag">LAN Fundamentals</span>
+            <span class="sk-tag">DHCP / DNS</span>
+          </div>
+        </div>
+        <div class="sk-card reveal">
+          <div class="sk-icon">⚙️</div>
+          <div class="sk-title">Automation &amp; Backup</div>
+          <div class="sk-items">
+            <span class="sk-tag hot">PowerShell</span>
+            <span class="sk-tag hot">AWS S3 CLI</span>
+            <span class="sk-tag">Task Scheduler</span>
+          </div>
+        </div>
+        <div class="sk-card reveal">
+          <div class="sk-icon">💻</div>
+          <div class="sk-title">Web Technologies</div>
+          <div class="sk-items">
+            <span class="sk-tag hot">HTML / CSS / JS</span>
+            <span class="sk-tag hot">React</span>
+            <span class="sk-tag">WordPress</span>
+          </div>
+        </div>
+        <div class="sk-card reveal">
+          <div class="sk-icon">☁️</div>
+          <div class="sk-title">Cloud / DevOps <span class="learning-badge">Learning</span></div>
+          <div class="sk-items">
+            <span class="sk-tag amber">AWS SAA 🔥</span>
+            <span class="sk-tag amber">EC2 / S3 / IAM / VPC</span>
+            <span class="sk-tag amber">Lambda / CloudFront</span>
+            <span class="sk-tag">Docker</span>
+          </div>
+        </div>
+        <div class="sk-card reveal">
+          <div class="sk-icon">📜</div>
+          <div class="sk-title">Certifications</div>
+          <div class="sk-items">
+            <a href="https://www.credly.com/badges/0e27751d-ac1c-4003-b340-62437a10fe3c/public_url" target="_blank" class="sk-tag hot cert-link">Networking Basics — Cisco ↗</a>
+            <a href="https://drive.google.com/file/d/1ZQgLIEy5Aev7FZwazkCXLBsUT1iB3vS1/view" target="_blank" class="sk-tag cert-link">WordPress — NEST ↗</a>
+            <span class="sk-tag amber">AWS SAA (in progress)</span>
+            <span class="sk-tag">NSE 1, 2 &amp; 3 — Fortinet</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== PROJECTS ======== -->
+  <section class="section alt-bg" id="projects">
+    <div class="container">
+      <div class="sec-eyebrow reveal">// 04 — PROJECTS</div>
+      <h2 class="sec-h2 reveal">Things I Built<br/><span class="hl">That Actually Work</span></h2>
+      <div class="proj-grid">
+        <div class="proj-card reveal" data-num="01">
+          <div class="pc-top">
+            <div class="pc-status live">● Live</div>
+          </div>
+          <h3 class="pc-title">Portfolio Website — Hosted on AWS</h3>
+          <p class="pc-desc">Static portfolio hosted on AWS S3 with CloudFront CDN, HTTPS enforcement via ACM, WAF protection, and a serverless contact form via API Gateway + Lambda + SNS. IAM least privilege applied throughout.</p>
+          <div class="pc-stack">
+            <span>S3</span><span>CloudFront</span><span>Lambda</span><span>API Gateway</span><span>SNS</span><span>IAM</span><span>ACM</span>
+          </div>
+          <div class="pc-links">
+            <a href="https://dipeshpoudel.info.np" target="_blank" class="pc-link">🌐 Live Site ↗</a>
+            <a href="https://github.com/MaVeRicKDP" target="_blank" class="pc-link github">📁 GitHub ↗</a>
+          </div>
+          <div class="pc-joke">☁️ "It's not a website. It's a cloud-native static web asset delivery solution."</div>
+        </div>
+        <div class="proj-card reveal" data-num="02">
+          <div class="pc-top">
+            <div class="pc-status live">● Running</div>
+          </div>
+          <h3 class="pc-title">Categorized Todo App — React.js</h3>
+          <p class="pc-desc">React.js todo application with category filtering and persistent localStorage. Clean component-based architecture, zero backend. Built to practice React fundamentals and state management.</p>
+          <div class="pc-stack">
+            <span>React.js</span><span>localStorage</span><span>CSS</span>
+          </div>
+          <div class="pc-links">
+            <a href="https://todo.dipeshpoudel.info.np/" target="_blank" class="pc-link">🌐 Live Site ↗</a>
+            <a href="https://github.com/MaVeRicKDP" target="_blank" class="pc-link github">📁 GitHub ↗</a>
+          </div>
+          <div class="pc-joke">📝 Added a "Fix DNS" category. It never gets completed.</div>
+        </div>
+        <div class="proj-card reveal" data-num="03">
+          <div class="pc-top">
+            <div class="pc-status live">● Documented</div>
+          </div>
+          <h3 class="pc-title">Networking Labs — Cisco Packet Tracer</h3>
+          <p class="pc-desc">Configured VLANs, trunk ports, DHCP, and router-on-a-stick topology. Implemented switch port security and ACLs. All verified via CLI and end-to-end connectivity tests.</p>
+          <div class="pc-stack">
+            <span>Cisco Packet Tracer</span><span>VLAN</span><span>ACLs</span><span>DHCP</span><span>CLI</span>
+          </div>
+          <div class="pc-links">
+            <a href="https://drive.google.com/drive/folders/14iA_BztzHuZ9v-h9KdcinOIr8av94odX" target="_blank" class="pc-link">📁 View Files ↗</a>
+          </div>
+        </div>
+        <div class="proj-card reveal" data-num="04">
+          <div class="pc-top">
+            <div class="pc-status warn">◌ Production Use</div>
+          </div>
+          <h3 class="pc-title">PowerShell Backup Automation</h3>
+          <p class="pc-desc">Automated nightly client data backups using PowerShell + AWS CLI (S3) + Windows Task Scheduler. Reduced manual backup overhead to zero. Running reliably since deployment.</p>
+          <div class="pc-stack">
+            <span>PowerShell</span><span>AWS S3 CLI</span><span>Task Scheduler</span><span>Windows Server</span>
+          </div>
+          <div class="pc-links">
+            <a href="https://github.com/MaVeRicKDP" target="_blank" class="pc-link github">📁 GitHub ↗</a>
+          </div>
+          <div class="pc-joke">⏰ Scripts run at 2am every night. Zero failures. Very zen.</div>
+        </div>
+        <div class="proj-card reveal" data-num="05">
+          <div class="pc-top">
+            <div class="pc-status warn">◌ In Progress</div>
+          </div>
+          <h3 class="pc-title">DevOps Learning Journey</h3>
+          <p class="pc-desc">Public GitHub repository documenting the full learning path — AWS SAA, Linux, Docker, scripting, and infrastructure as code. A transparent record of the journey from IT support to cloud engineering.</p>
+          <div class="pc-stack">
+            <span>GitHub</span><span>AWS</span><span>Linux</span><span>Docker</span><span>Markdown</span>
+          </div>
+          <div class="pc-links">
+            <a href="https://github.com/MaVeRicKDP" target="_blank" class="pc-link github">📁 GitHub ↗</a>
+          </div>
+        </div>
+        <div class="proj-card reveal dimmed" data-num="06">
+          <div class="pc-top">
+            <div class="pc-status off">◌ Planned</div>
+          </div>
+          <h3 class="pc-title">Visit Chitwan — Nepal Tourism Site</h3>
+          <p class="pc-desc">A demo tourism website for Chitwan National Park, Nepal. Full responsive design with AWS S3 hosting and CloudFront delivery. Rhinos, jungles, and cloud infrastructure included.</p>
+          <div class="pc-stack">
+            <span>HTML/CSS/JS</span><span>Responsive</span><span>AWS S3</span><span>CloudFront</span>
+          </div>
+          <div class="pc-joke">🦏 Coming soon. The rhinos are patient.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== CONTACT ======== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="sec-eyebrow reveal">// 05 — CONTACT</div>
+      <h2 class="sec-h2 reveal">Ping Me<br/><span class="hl">Response Time &lt; 24h. Not DNS.</span></h2>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p class="contact-lead">
+            Looking for someone who handles infrastructure <em>and</em> explains it without putting you to sleep? Open to remote roles, relocation, and international clients.
+          </p>
+          <div class="c-links">
+            <a href="mailto:iamdpacep@gmail.com" class="c-row">
+              <span class="c-ico">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </span>
+              <div class="c-text">
+                <div class="c-lbl">Email</div>
+                <div class="c-val">iamdpacep@gmail.com</div>
+              </div>
+              <span class="c-arr">→</span>
+            </a>
+            <a href="tel:+9779869757948" class="c-row">
+              <span class="c-ico">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.56 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </span>
+              <div class="c-text">
+                <div class="c-lbl">Phone / WhatsApp</div>
+                <div class="c-val">+977 9869757948</div>
+              </div>
+              <span class="c-arr">→</span>
+            </a>
+            <a href="https://www.linkedin.com/in/dipeshp2002/" target="_blank" class="c-row">
+              <span class="c-ico">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                  <rect x="2" y="9" width="4" height="12"/>
+                  <circle cx="4" cy="4" r="2"/>
+                </svg>
+              </span>
+              <div class="c-text">
+                <div class="c-lbl">LinkedIn</div>
+                <div class="c-val">Dipesh Poudel</div>
+              </div>
+              <span class="c-arr">→</span>
+            </a>
+            <a href="https://github.com/MaVeRicKDP" target="_blank" class="c-row">
+              <span class="c-ico">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                </svg>
+              </span>
+              <div class="c-text">
+                <div class="c-lbl">GitHub</div>
+                <div class="c-val">MaVeRicKDP</div>
+              </div>
+              <span class="c-arr">→</span>
+            </a>
+          </div>
+          <div class="avail-pill">
+            <span class="ap-dot"></span>
+            Open to remote opportunities — worldwide.
+          </div>
+        </div>
+        <div class="contact-form-wrap reveal">
+          <div class="form-card">
+            <div class="form-bar">
+              <span class="fb-dot r"></span><span class="fb-dot y"></span><span class="fb-dot g"></span>
+              <span class="fb-title">POST /contact → API Gateway → Lambda → SNS</span>
+            </div>
+            <div class="form-body">
+              <div class="form-field">
+                <label class="fl">$ name=</label>
+                <input type="text" id="f-name" placeholder='"Your name"' autocomplete="name"/>
+              </div>
+              <div class="form-field">
+                <label class="fl">$ email=</label>
+                <input type="email" id="f-email" placeholder='"your@email.com"' autocomplete="email"/>
+              </div>
+              <div class="form-field">
+                <label class="fl">$ subject=</label>
+                <input type="text" id="f-subject" placeholder='"Hiring / Collaboration / Just saying hi"'/>
+              </div>
+              <div class="form-field">
+                <label class="fl">$ message=</label>
+                <textarea id="f-message" rows="4" placeholder='"Hey Dipesh, let us talk cloud..."'></textarea>
+              </div>
+              <button class="form-submit" id="formBtn" onclick="handleContactSubmit()">
+                <span id="formBtnText">./send_message.sh ↵</span>
+              </button>
+              <div class="form-status" id="formStatus"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="ft-name">Dipesh Poudel</div>
+      <div class="ft-links">
+        <a href="mailto:iamdpacep@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/dipeshp2002/" target="_blank">LinkedIn</a>
+        <a href="https://github.com/MaVeRicKDP" target="_blank">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Built &amp; hosted on <span class="aws-pill">AWS S3 + CloudFront</span></span>
+      <span class="footer-joke">// No DNS servers were harmed. Several were blamed.</span>
+    </div>
+    <div class="footer-copy">
+      © <span id="copy-year"></span> Dipesh Poudel — All rights reserved.
+      Built with ☁️ on AWS &amp; deployed at <a href="https://dipeshpoudel.info.np">dipeshpoudel.info.np</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('copy-year').textContent = new Date().getFullYear();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
