@@ -31,7 +31,7 @@
 //  };
 // ============================================================
 
-const API_ENDPOINT = 'https://9b6e0ol3z1.execute-api.ap-south-1.amazonaws.com/prod/contact';
+const API_ENDPOINT = 'https://...../contact';
 // Example: 'https://abc123xyz.execute-api.ap-south-1.amazonaws.com/prod/contact'
 // Region tip: ap-south-1 (Mumbai) = lowest latency from Nepal
 
